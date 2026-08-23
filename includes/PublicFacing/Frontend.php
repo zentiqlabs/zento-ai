@@ -7,6 +7,8 @@ declare( strict_types=1 );
 
 namespace Zentiq\ZentoAI\PublicFacing;
 
+use Zentiq\ZentoAI\Integrations\CartDataProvider;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -45,13 +47,14 @@ class Frontend {
 			]
 		);
 
-		// Pass API base URL and nonce — never expose raw API keys.
+		// Pass API base URL, nonce, and cart context — never expose raw API keys.
 		wp_localize_script(
 			self::SCRIPT_HDL,
 			'zentoPublicData',
 			[
 				'apiUrl' => esc_url_raw( rest_url( 'zento/v1/' ) ),
 				'nonce'  => wp_create_nonce( 'wp_rest' ),
+				'cart'   => CartDataProvider::get(),
 			]
 		);
 

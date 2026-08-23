@@ -27,7 +27,7 @@ class TrackController extends WP_REST_Controller {
 	protected $namespace = 'zento/v1';
 	protected $rest_base = 'track';
 
-	private const ALLOWED_EVENTS   = [ 'impression', 'conversion', 'dismissal', 'email_submit' ];
+	private const ALLOWED_EVENTS   = [ 'impression', 'conversion', 'dismissal', 'email_submit', 'wc_order_recovered' ];
 	private const RATE_LIMIT_COUNT = 30;   // max requests
 	private const RATE_LIMIT_TTL   = 60;   // per this many seconds
 

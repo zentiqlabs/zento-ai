@@ -59,7 +59,7 @@ class AdminMenu {
 		if ( ! file_exists( $js ) ) {
 			// Build hasn't run yet — show a notice instead of a silent blank page.
 			add_action( 'admin_notices', static function (): void {
-				echo '<div class="notice notice-warning"><p>'
+				echo '<div class="notice notice-warning is-dismissible"><p>'
 					. esc_html__( 'Zento AI: admin assets have not been built yet. Run `npm run build` inside the /admin directory.', 'zento-ai' )
 					. '</p></div>';
 			} );

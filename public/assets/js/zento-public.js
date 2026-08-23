@@ -8,13 +8,15 @@
 
   // ── Config ─────────────────────────────────────────────────────────────────
 
-  var cfg = window.zentoPublicData || {};
-  var API = (cfg.apiUrl || '').replace(/\/$/, '');
+  var cfg  = window.zentoPublicData || {};
+  var API  = (cfg.apiUrl || '').replace(/\/$/, '');
   var NONCE = cfg.nonce || '';
+  var CART = cfg.cart || { platform: 'none', cart_count: 0, is_cart: false, is_checkout: false };
 
   var COOLDOWN_DAYS = 7;
   var COOLDOWN_MS   = COOLDOWN_DAYS * 86400 * 1000;
-  var MAX_TRIGGERS  = 1; // fire once per session per campaign
+  var RECOVERY_COOKIE = 'zento_campaign_id';
+  var RECOVERY_COOKIE_DAYS = 30;
 
   // ── State ──────────────────────────────────────────────────────────────────
 
@@ -48,6 +50,24 @@
 
   function setCooldown(id) {
     try { localStorage.setItem(cooldownKey(id), String(Date.now())); } catch (_) {}
+  }
+
+  // ── Recovery cookie (WooCommerce/EDD attribution) ──────────────────────────
+
+  function setRecoveryCookie(campaignId) {
+    var expires = new Date(Date.now() + RECOVERY_COOKIE_DAYS * 86400 * 1000).toUTCString();
+    document.cookie = RECOVERY_COOKIE + '=' + encodeURIComponent(campaignId) +
+      '; expires=' + expires + '; path=/; SameSite=Strict';
+  }
+
+  // ── Cart awareness ─────────────────────────────────────────────────────────
+
+  function hasCartItems() {
+    return CART.cart_count > 0;
+  }
+
+  function isCartOrCheckout() {
+    return CART.is_cart || CART.is_checkout;
   }
 
   // ── REST helpers ───────────────────────────────────────────────────────────
@@ -205,6 +225,12 @@
     e.preventDefault();
     var email = (overlay.querySelector('input[type="email"]') || {}).value;
     if (!email || !email.includes('@')) return;
+
+    // Set recovery cookie so PHP can attribute the order if visitor converts.
+    if (hasCartItems()) {
+      setRecoveryCookie(activeCampaign.id);
+    }
+
     track(activeCampaign.id, 'conversion');
     showSuccess();
   }
@@ -274,9 +300,18 @@
 
     var isMobile = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 
+    // On cart/checkout pages with items, also trigger on tab-away (visibility change)
+    // regardless of device — highest-value abandonment signal.
+    if (isCartOrCheckout() && hasCartItems()) {
+      document.addEventListener('visibilitychange', onVisibilityChange);
+    }
+
     if (isMobile) {
       window.addEventListener('scroll', onScroll, { passive: true });
-      document.addEventListener('visibilitychange', onVisibilityChange);
+      if (!isCartOrCheckout()) {
+        // Only add visibilitychange once; skip duplicate if already added above.
+        document.addEventListener('visibilitychange', onVisibilityChange);
+      }
     } else {
       document.addEventListener('mousemove', onMouseMove);
     }

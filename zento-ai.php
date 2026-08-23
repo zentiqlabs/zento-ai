@@ -65,6 +65,7 @@ add_action( 'plugins_loaded', static function (): void {
 		( new Api\CampaignsController() )->register_routes();
 		( new Api\TrackController() )->register_routes();
 		( new Api\AiController() )->register_routes();
+		( new Api\StatsController() )->register_routes();
 	} );
 
 	// Admin UI.
@@ -74,4 +75,8 @@ add_action( 'plugins_loaded', static function (): void {
 
 	// Public frontend engine.
 	( new \Zentiq\ZentoAI\PublicFacing\Frontend() )->init();
+
+	// Ecommerce integrations (WooCommerce, EDD). Each checks for platform presence before hooking.
+	( new \Zentiq\ZentoAI\Integrations\WooCommerceIntegration() )->init();
+	( new \Zentiq\ZentoAI\Integrations\EddIntegration() )->init();
 } );
