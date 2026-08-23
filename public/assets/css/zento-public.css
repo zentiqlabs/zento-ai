@@ -1,0 +1,166 @@
+/* Zento AI — Public modal styles
+   Scoped to .zento-* classes. No resets that bleed into theme. */
+
+.zento-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999998;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
+.zento-overlay.zento-visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.zento-modal {
+  position: relative;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+  width: 100%;
+  max-width: 460px;
+  padding: 40px 36px 36px;
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.28s ease;
+  opacity: 0;
+}
+
+.zento-overlay.zento-visible .zento-modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.zento-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  font-size: 22px;
+  line-height: 1;
+  padding: 4px;
+  transition: color 0.15s ease;
+}
+
+.zento-close:hover { color: #374151; }
+
+.zento-badge {
+  display: inline-block;
+  background: #eef2ff;
+  color: #4f5fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 99px;
+  padding: 3px 10px;
+  margin-bottom: 14px;
+}
+
+.zento-headline {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 10px;
+  line-height: 1.25;
+}
+
+.zento-body {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0 0 22px;
+  line-height: 1.6;
+}
+
+.zento-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.zento-email {
+  flex: 1 1 180px;
+  padding: 11px 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease;
+  min-width: 0;
+}
+
+.zento-email:focus { border-color: #4f5fff; }
+
+.zento-btn {
+  flex-shrink: 0;
+  padding: 11px 22px;
+  background: #4f5fff;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.zento-btn:hover  { background: #3a41f5; }
+.zento-btn:active { transform: scale(0.97); }
+
+.zento-discount {
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: #f0fdf4;
+  border: 1px dashed #86efac;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #166534;
+  text-align: center;
+}
+
+.zento-discount strong {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.zento-success {
+  text-align: center;
+  padding: 10px 0 4px;
+}
+
+.zento-success-icon {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.zento-success h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 6px;
+}
+
+.zento-success p {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .zento-modal   { padding: 32px 22px 28px; border-radius: 16px; }
+  .zento-headline { font-size: 19px; }
+  .zento-form    { flex-direction: column; }
+  .zento-btn     { width: 100%; }
+}

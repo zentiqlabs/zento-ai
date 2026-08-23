@@ -1,0 +1,17 @@
+# Dependencies
+/node_modules/
+/admin/node_modules/
+
+# Vite build cache
+/admin/.vite/
+
+# Build artifacts (committed separately if needed)
+/admin/dist/
+
+# Package archives
+*.zip
+
+# OS metadata
+.DS_Store
+Thumbs.db
+SAAS_ARCHITECTURE.md
