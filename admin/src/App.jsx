@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
-import { BarChart2, Megaphone, Settings, Zap } from 'lucide-react';
+import { BarChart2, BookOpen, Megaphone, Settings, ShoppingCart, Zap } from 'lucide-react';
 import OverviewTab from './tabs/OverviewTab';
 import CampaignsTab from './tabs/CampaignsTab';
 import ApiSetupTab from './tabs/ApiSetupTab';
+import CartRulesTab from './tabs/CartRulesTab';
+import HelpTab from './tabs/HelpTab';
 
 const TABS = [
-  { id: 'overview',   label: 'Overview',      icon: BarChart2  },
-  { id: 'campaigns',  label: 'Campaigns',      icon: Megaphone  },
-  { id: 'api-setup',  label: 'AI & API Setup', icon: Settings   },
+  { id: 'overview',    label: 'Overview',       icon: BarChart2    },
+  { id: 'campaigns',   label: 'Campaigns',       icon: Megaphone    },
+  { id: 'cart-rules',  label: 'Cart Rules',      icon: ShoppingCart },
+  { id: 'api-setup',   label: 'AI & License',    icon: Settings     },
+  { id: 'help',        label: 'Help & Docs',     icon: BookOpen     },
 ];
 
 export default function App() {
@@ -23,6 +27,15 @@ export default function App() {
         <div>
           <h1 className="text-xl font-bold text-gray-900 leading-none">Zento AI</h1>
           <p className="text-xs text-gray-500 mt-0.5">Exit-Intent & Cart Recovery</p>
+        </div>
+        {/* Compatibility badges */}
+        <div className="ml-auto flex items-center gap-2 flex-wrap justify-end">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-purple-50 border border-purple-200 text-purple-700 rounded-full px-3 py-1">
+            <ShoppingCart className="w-3 h-3" /> Works with WooCommerce
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-gray-50 border border-gray-200 text-gray-600 rounded-full px-3 py-1">
+            <ShoppingCart className="w-3 h-3" /> Easy Digital Downloads
+          </span>
         </div>
       </div>
 
@@ -48,9 +61,11 @@ export default function App() {
 
       {/* Tab content */}
       <div className="p-6">
-        {activeTab === 'overview'  && <OverviewTab />}
-        {activeTab === 'campaigns' && <CampaignsTab />}
-        {activeTab === 'api-setup' && <ApiSetupTab />}
+        {activeTab === 'overview'   && <OverviewTab />}
+        {activeTab === 'campaigns'  && <CampaignsTab />}
+        {activeTab === 'cart-rules' && <CartRulesTab />}
+        {activeTab === 'api-setup'  && <ApiSetupTab />}
+        {activeTab === 'help'       && <HelpTab />}
       </div>
     </div>
   );

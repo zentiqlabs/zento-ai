@@ -66,11 +66,13 @@ final class CartDataProvider {
 	// ── Platform implementations ──────────────────────────────────────────────
 
 	private static function from_woocommerce(): array {
-		$cart = WC()->cart;
+		$cart  = WC()->cart;
+		$count = (int) $cart->get_cart_contents_count();
 
 		return [
 			'platform'             => 'woocommerce',
-			'cart_count'           => (int) $cart->get_cart_contents_count(),
+			'has_items'            => $count > 0,
+			'cart_count'           => $count,
 			'cart_total'           => (float) $cart->get_cart_contents_total(),
 			'cart_total_formatted' => wp_strip_all_tags( $cart->get_cart_total() ),
 			'is_cart'              => is_cart(),
@@ -85,6 +87,7 @@ final class CartDataProvider {
 
 		return [
 			'platform'             => 'edd',
+			'has_items'            => $qty > 0,
 			'cart_count'           => $qty,
 			'cart_total'           => $total,
 			'cart_total_formatted' => function_exists( 'edd_currency_filter' )
@@ -99,6 +102,7 @@ final class CartDataProvider {
 	private static function empty_payload( string $platform ): array {
 		return [
 			'platform'             => $platform,
+			'has_items'            => false,
 			'cart_count'           => 0,
 			'cart_total'           => 0.0,
 			'cart_total_formatted' => '',

@@ -63,7 +63,8 @@
   // ── Cart awareness ─────────────────────────────────────────────────────────
 
   function hasCartItems() {
-    return CART.cart_count > 0;
+    // Use has_items flag (set server-side) with cart_count as fallback.
+    return CART.has_items === true || CART.cart_count > 0;
   }
 
   function isCartOrCheckout() {

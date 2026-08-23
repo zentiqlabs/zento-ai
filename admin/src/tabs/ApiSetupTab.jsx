@@ -102,12 +102,14 @@ export default function ApiSetupTab() {
         <div className="rounded-xl border border-gray-100 bg-gray-50 p-4 space-y-2">
           <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">What's included</p>
           {[
-            { label: 'Exit-intent engine',          free: true  },
-            { label: 'Campaign management',          free: true  },
-            { label: 'Event tracking',               free: true  },
-            { label: 'AI copy generation (Pro+)',    free: false },
-            { label: 'Webhook dispatch (Pro+)',       free: false },
-            { label: 'Advanced analytics (Gold)',    free: false },
+            { label: 'Exit-intent engine',                    free: true  },
+            { label: 'Campaign management',                   free: true  },
+            { label: 'Event tracking & recovered carts',      free: true  },
+            { label: 'WooCommerce & EDD cart recovery',       free: true  },
+            { label: 'Min cart value + category rules (Pro)', free: false },
+            { label: 'AI copy generation (Pro+)',              free: false },
+            { label: 'Webhook dispatch (Pro+)',                free: false },
+            { label: 'Advanced analytics (Gold)',              free: false },
           ].map(({ label, free }) => (
             <div key={label} className="flex items-center gap-2 text-sm">
               <CheckCircle2 className={`w-4 h-4 shrink-0 ${free || isValid ? 'text-brand-500' : 'text-gray-200'}`} />

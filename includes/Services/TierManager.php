@@ -53,6 +53,13 @@ final class TierManager {
 	}
 
 	/**
+	 * Advanced WooCommerce cart targeting rules (min value, category) — Pro+.
+	 */
+	public static function can_use_cart_rules(): bool {
+		return self::tier_at_least( 'pro' );
+	}
+
+	/**
 	 * Returns a capability map for the REST API (used by the React dashboard).
 	 */
 	public static function capabilities(): array {
@@ -63,6 +70,7 @@ final class TierManager {
 			'ai'            => (bool) ( $status['features']['ai']            ?? false ),
 			'webhooks'      => (bool) ( $status['features']['webhooks']      ?? false ),
 			'analytics_pro' => (bool) ( $status['features']['analytics_pro'] ?? false ),
+			'cart_rules'    => self::can_use_cart_rules(),
 			'license_valid' => (bool) ( $status['valid']                     ?? false ),
 			'expires_at'    => $status['expires_at'] ?? null,
 		];
